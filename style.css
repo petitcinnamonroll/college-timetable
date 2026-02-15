@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+#reset-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#reset-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+.timetable-wrapper {
+    padding: 1.5rem;
+    overflow-x: auto;
+}
+
+.timetable {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+    grid-template-rows: auto;
+    gap: 2px;
+    min-width: 700px;
+    background: #dde1e7;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cell {
+    background: white;
+    padding: 0.4rem;
+    min-height: 60px;
+    position: relative;
+    transition: background 0.15s;
+}
+
+.cell.empty-slot {
+    cursor: pointer;
+}
+
+.cell.empty-slot:hover {
+    background: #f5f3ff;
+}
+
+.cell.header {
+    background: #f8f9fb;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4a4a6a;
+    min-height: 44px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cell.time-label {
+    background: #f8f9fb;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7a7a9a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.cell.corner {
+    background: #f8f9fb;
+}
+
+/* Class cards */
+.class-card {
+    border-radius: 8px;
+    padding: 0.5rem 0.6rem;
+    height: 100%;
+    cursor: grab;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.class-card:active {
+    cursor: grabbing;
+}
+
+.class-card.dragging {
+    opacity: 0.4;
+    transform: scale(0.95);
+}
+
+.class-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cell.drag-over {
+    background: #e8e4ff;
+    box-shadow: inset 0 0 0 2px #667eea;
+}
+
+.cell.drag-over-occupied {
+    box-shadow: inset 0 0 0 2px #f0932b;
+}
+
+.class-card .course {
+    font-weight: 700;
+    font-size: 0.78rem;
+    line-height: 1.2;
+}
+
+.class-card .detail {
+    font-size: 0.65rem;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+/* Color themes */
+.class-card.coral {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.35);
+}
+
+.class-card.purple {
+    background: linear-gradient(135deg, #a55eea, #8854d0);
+    color: white;
+    box-shadow: 0 2px 8px rgba(165, 94, 234, 0.35);
+}
+
+.class-card.teal {
+    background: linear-gradient(135deg, #2ed8a3, #0fb9b1);
+    color: white;
+    box-shadow: 0 2px 8px rgba(46, 216, 163, 0.35);
+}
+
+.class-card.gold {
+    background: linear-gradient(135deg, #f7b731, #f0932b);
+    color: white;
+    box-shadow: 0 2px 8px rgba(247, 183, 49, 0.35);
+}
+
+.class-card.blue {
+    background: linear-gradient(135deg, #45aaf2, #2d98da);
+    color: white;
+    box-shadow: 0 2px 8px rgba(69, 170, 242, 0.35);
+}
+
+.class-card.green {
+    background: linear-gradient(135deg, #26de81, #20bf6b);
+    color: white;
+    box-shadow: 0 2px 8px rgba(38, 222, 129, 0.35);
+}
+
+.class-card.pink {
+    background: linear-gradient(135deg, #fd79a8, #e84393);
+    color: white;
+    box-shadow: 0 2px 8px rgba(253, 121, 168, 0.35);
+}
+
+.class-card.orange {
+    background: linear-gradient(135deg, #ffa502, #e67e22);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 165, 2, 0.35);
+}
+
+/* Modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalIn 0.25s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+    color: #1a1a2e;
+}
+
+.modal label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #5a5a7a;
+    margin-bottom: 0.3rem;
+    margin-top: 0.75rem;
+}
+
+.modal label:first-of-type {
+    margin-top: 0;
+}
+
+.modal input,
+.modal select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1.5px solid #dde1e7;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.2s;
+}
+
+.modal input:focus,
+.modal select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.modal-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-actions-right {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-cancel {
+    background: #f0f2f5;
+    color: #5a5a7a;
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-cancel:hover {
+    background: #e2e5ea;
+}
+
+.btn-delete {
+    background: none;
+    color: #e74c3c;
+    border: 1.5px solid #e74c3c;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.btn-delete:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-delete.hidden {
+    display: none;
+}
+
+/* Context menu */
+.context-menu {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    padding: 0.35rem;
+    min-width: 140px;
+    animation: ctxIn 0.15s ease;
+}
+
+@keyframes ctxIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.context-menu.active {
+    display: block;
+}
+
+.context-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0.55rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1a1a2e;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.context-menu button:hover {
+    background: #f0f2f5;
+}
+
+#ctx-delete {
+    color: #e74c3c;
+}
+
+#ctx-delete:hover {
+    background: #fef0ef;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+    }
+
+    .timetable-wrapper {
+        padding: 0.75rem;
+    }
+
+    .cell {
+        min-height: 50px;
+    }
+
+    .class-card .course {
+        font-size: 0.7rem;
+    }
+
+    .class-card .detail {
+        font-size: 0.6rem;
+    }
+}

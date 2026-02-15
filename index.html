@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Timetable</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>College Timetable</h1>
+        <button id="reset-btn">Reset to Example</button>
+    </header>
+    <div class="timetable-wrapper">
+        <div class="timetable" id="timetable"></div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <h2 id="modal-title">Add Class</h2>
+            <form id="class-form">
+                <label for="course-name">Course Name</label>
+                <input type="text" id="course-name" required placeholder="e.g. Calculus I">
+
+                <label for="professor">Professor</label>
+                <input type="text" id="professor" placeholder="e.g. Dr. Smith">
+
+                <label for="room">Room</label>
+                <input type="text" id="room" placeholder="e.g. Room 204">
+
+                <label for="color">Color</label>
+                <select id="color">
+                    <option value="coral">Coral</option>
+                    <option value="purple">Purple</option>
+                    <option value="teal">Teal</option>
+                    <option value="gold">Gold</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="pink">Pink</option>
+                    <option value="orange">Orange</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" id="delete-btn" class="btn-delete">Delete</button>
+                    <div class="modal-actions-right">
+                        <button type="button" id="cancel-btn" class="btn-cancel">Cancel</button>
+                        <button type="submit" class="btn-save">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="context-menu" id="context-menu">
+        <button id="ctx-edit">Edit</button>
+        <button id="ctx-delete">Delete</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
